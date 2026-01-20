@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Weather</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- IBM Plex Sans (optional, adds to the look) -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Cloud <strong>Weather</strong></h1>
+            <div id="user-status">
+                <!-- App ID Login State will go here -->
+                <span id="username-display">Guest</span>
+                <button id="login-btn" hidden>Login</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off">
+                    <button id="search-btn" class="btn primary">Search</button>
+                    <button id="location-btn" class="btn secondary" title="Use my location">📍</button>
+                </div>
+                <div id="error-message" class="error hidden"></div>
+            </section>
+
+            <section id="weather-display" class="hidden">
+                <div class="current-weather-card">
+                    <div class="card-header">
+                        <h2 id="city-name">City Name</h2>
+                        <button id="favorite-btn" class="btn-icon" title="Add to favorites">☆</button>
+                        <span id="cache-badge" class="badge hidden">Cached</span>
+                    </div>
+                    <div class="weather-details">
+                        <div id="current-icon" class="weather-icon-large"></div>
+                        <div class="temp-huge"><span id="current-temp">--</span>°C</div>
+                        <div class="conditions">
+                            <p>Wind: <span id="current-wind">--</span> km/h</p>
+                            <p>Precip: <span id="current-precip">--</span> mm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3>7-Day Forecast</h3>
+                    <div id="forecast-grid" class="forecast-grid">
+                        <!-- JS will populate cards here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar">
+            <div class="panel">
+                <h3>Favorites</h3>
+                <ul id="favorites-list" class="list-group">
+                    <li class="empty-state">No favorites yet</li>
+                </ul>
+            </div>
+
+            <div class="panel">
+                <h3>Recent History</h3>
+                <ul id="history-list" class="list-group">
+                    <li class="empty-state">No history</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Configuration -->
+    <script>
+        // Placeholder for backend URL - to be replaced by user after deployment
+        window.BACKEND_URL = 'http://localhost:3000/api/weather'; 
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>

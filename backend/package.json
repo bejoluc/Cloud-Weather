@@ -1,0 +1,10 @@
+{
+  "name": "ibm-weatherhub-backend",
+  "version": "1.0.0",
+  "description": "Backend API for IBM WeatherHub",
+  "main": "action.js",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "@ibm-cloud/cloudant": "^0.7.0"
+  }
+}
